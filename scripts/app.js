@@ -308,7 +308,7 @@ function playHeroRevealTimeline() {
     // 4. Decorative flowers & doves reveal elegantly
     .from(".hero__floral--tl", { x: -42, y: -32, opacity: 0, duration: 1.2, ease: "power3.out" }, 0.25)
     .from(".hero__floral--br", { x: 42, y: 32, opacity: 0, duration: 1.2, ease: "power3.out" }, 0.3)
-    .from(".hero__dove", { opacity: 0, scale: 0.65, duration: 1.3, stagger: 0.22, ease: "power2.out" }, 0.55)
+    .from(".hero__dove", { opacity: 0, y: 18, duration: 1.35, stagger: 0.24, ease: "power2.out" }, 0.55)
     // 5. TWO HEARTS... -> ANKIT -> & flourish -> VANSHITA -> 26 JANUARY 2027 -> subtitle
     .from(".hero__kicker", { y: 18, opacity: 0, duration: 0.9, ease: "power2.out" }, 0.25)
     .fromTo(
@@ -369,25 +369,7 @@ function initOpeningController(onOpenCallback) {
 function setupScrollAnimations() {
   if (!gsap || !ScrollTrigger || REDUCED_MOTION) return;
 
-  // Birds gliding smoothly across the palace
-  gsap.to(".hero__dove--left", {
-    x: 26,
-    y: -16,
-    rotation: 5,
-    duration: 3.3,
-    repeat: -1,
-    yoyo: true,
-    ease: "sine.inOut",
-  });
-  gsap.to(".hero__dove--right", {
-    x: -28,
-    y: -14,
-    rotation: -5,
-    duration: 3.7,
-    repeat: -1,
-    yoyo: true,
-    ease: "sine.inOut",
-  });
+  // Dove flight choreography is driven purely by GPU CSS animations on inner layers (zero JS loop)
 
   gsap.to(".hero__backdrop img", {
     yPercent: 12,
